@@ -12,7 +12,9 @@ def save_detection_data(data, output_file):
     """
     try:
         # Create directory if it doesn't exist
-        os.makedirs(os.path.dirname(output_file), exist_ok=True)
+        directory = os.path.dirname(output_file)
+        if directory:
+            os.makedirs(directory, exist_ok=True)
 
         with open(output_file, "w") as f:
             json.dump(data, f, indent=4)
