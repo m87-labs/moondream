@@ -30,7 +30,10 @@ def select_tiling(
     # If minimum required tiles exceed max_crops, return proportional distribution
     if min_h * min_w > max_crops:
         ratio = math.sqrt(max_crops / (min_h * min_w))
-        return (max(1, math.floor(min_h * ratio)), max(1, math.floor(min_w * ratio)))
+        # A single row or column can leave too many tiles on the longer axis.
+        h_tiles = min(max_crops, max(1, math.floor(min_h * ratio)))
+        w_tiles = min(max_crops, max(1, math.floor(min_w * ratio)))
+        return (h_tiles, w_tiles)
 
     # Perfect aspect-ratio tiles that satisfy max_crops
     h_tiles = math.floor(math.sqrt(max_crops * height / width))
