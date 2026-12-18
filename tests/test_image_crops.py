@@ -18,6 +18,13 @@ def test_overlap_crop_basic():
     assert len(result["tiling"]) == 2
 
 
+def test_overlap_crop_panorama_respects_budget():
+    for height, width in [(400, 8192), (8192, 400)]:
+        image = np.zeros((height, width, 3), dtype=np.uint8)
+        result = overlap_crop_image(image, overlap_margin=4, max_crops=4)
+        assert len(result["crops"]) == 5  # Four local crops and one global crop.
+
+
 def test_overlap_crop_small_image():
     # Test with image smaller than crop size
     test_image = np.zeros((300, 200, 3), dtype=np.uint8)
